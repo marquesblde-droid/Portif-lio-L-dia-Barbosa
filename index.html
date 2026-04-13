@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: rgba(0,0,0,0.2);
+      padding: 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    /* FOTO DE PERFIL AJUSTADA */
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 15px;
+      border: 3px solid #667eea;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      padding: 15px;
+      border-radius: 10px;
+      background: #f9f9f9;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    /* IMAGEM DO PROJETO */
+    .project-img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .links a {
+      display: inline-block;
+      margin: 5px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #667eea;
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: white;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Lídia Barbosa </h1>
+  <p>Profissional Organizada e Comprometida com Resultados</p>
+</header>
+
+<nav>
+  <a href="#sobre">Sobre</a>
+  <a href="#projetos">Projetos</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<section id="sobre">
+  <h2>Sobre mim</h2>
+  <!-- COLOQUE A IMAGEM NA MESMA PASTA E USE O NOME ABAIXO -->
+  <img src="file:///C:/Users/Admin/Desktop/ATIV%201/IMG_20230519_092405_424.webp"class="profile-img" alt="Minha foto">
+  <p>Busco constantemente aprendizado e melhoria contínua, atuando com responsabilidade e atenção em todas as atividades.</p>
+</section>
+
+<section id="projetos">
+  <h2>Projetos</h2>
+  <div class="projects" id="lista-projetos"></div>
+</section>
+
+<section id="contato">
+  <h2>Contato</h2>
+  <p>Email: marquesblde@gmail.com</p>
+
+  <div class="links">
+    <a href="https://instagram.com/lidia.barbosa.716970" target="_blank">Instagram</a>
+    <a href="https://wa.me/5586995323366" target="_blank">WhatsApp</a>
+    <a href="https://github.com/marquesblde-droid" target="_blank">GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 - Lídia Nara de Sousa Marques Barbosa </p>
+</footer>
+
+<script>
+  const projetos = [
+    {
+      nome: "Aplicativo para Restaurante Comanda Digital",
+      descricao: "Aplicativo Comanda digital para facilitar a organização e acompanhamento de pedidos.",
+      imagem: "https://cdn-icons-png.flaticon.com/512/433/433087.png"
+    }
+  ];
+
+  const container = document.getElementById("lista-projetos");
+
+  projetos.forEach(projeto => {
+    const card = document.createElement("div");
+    card.classList.add("card");
+
+    card.innerHTML = `
+      <img src="${projeto.imagem}" class="project-img" alt="Projeto">
+      <div>
+        <h3>${projeto.nome}</h3>
+        <p>${projeto.descricao}</p>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
